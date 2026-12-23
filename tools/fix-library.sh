@@ -6,8 +6,8 @@ pct exec "$ctid" -- bash -s <<'EOF'
 systemctl stop calibre-web-automated cwa-ingest-service metadata-change-detector
 rm -f /calibre-library/metadata.db /calibre-library/metadata.db-shm /calibre-library/metadata.db-wal
 chown abc:abc /app
-systemctl start cwa-auto-library
-systemctl start calibre-web-automated cwa-ingest-service metadata-change-detector
+systemctl restart cwa-auto-library
+systemctl restart calibre-web-automated cwa-ingest-service metadata-change-detector
 sleep 5
 ls -l /calibre-library/
 curl -s -o /dev/null -w 'login: %{http_code}\n' http://127.0.0.1:8083/login
