@@ -59,7 +59,7 @@ curl_with_retry "https://download.calibre-ebook.com/" "/tmp/calibre-releases.htm
 CALIBRE_MAJOR=$(grep -o 'href="[0-9]*\.html"' /tmp/calibre-releases.html | head -1 | tr -dc '0-9')
 curl_with_retry "https://download.calibre-ebook.com/${CALIBRE_MAJOR}.html" "/tmp/calibre-${CALIBRE_MAJOR}.html"
 CALIBRE_VERSION=$(grep -o 'href="[0-9]*\.[0-9]*\.[0-9]*/"' "/tmp/calibre-${CALIBRE_MAJOR}.html" | head -1 | tr -dc '0-9.')
-fetch_and_deploy_from_url "https://download.calibre-ebook.com/${CALIBRE_VERSION}/calibre-${CALIBRE_VERSION}-$(arch_resolve).txz" "/app/calibre"
+fetch_and_deploy_from_url "https://download.calibre-ebook.com/${CALIBRE_VERSION}/calibre-${CALIBRE_VERSION}-$(arch_resolve "x86_64" "arm64").txz" "/app/calibre"
 $STD /app/calibre/calibre_postinstall
 echo "$CALIBRE_VERSION" >/CALIBRE_RELEASE
 msg_ok "Installed Calibre ${CALIBRE_VERSION}"
