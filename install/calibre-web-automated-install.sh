@@ -68,7 +68,7 @@ msg_info "Setting Up Calibre-Web Automated"
 groupadd -g 1000 abc
 install -d /config /calibre-library /cwa-book-ingest
 ln -sfn /opt/calibre-web-automated /app/calibre-web-automated
-useradd -m -d /config -u 1000 -g abc -s /usr/sbin/nologin abc
+useradd -M -d /config -u 1000 -g abc -s /usr/sbin/nologin abc
 
 $STD uv venv /opt/calibre-web-automated/.venv
 $STD uv pip install -p /opt/calibre-web-automated/.venv/bin/python -r /opt/calibre-web-automated/requirements.txt -r /opt/calibre-web-automated/optional-requirements.txt
