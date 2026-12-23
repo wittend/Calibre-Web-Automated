@@ -60,6 +60,7 @@ function update_script() {
     cp koplugin.zip /opt/calibre-web-automated/cps/static/
     chmod 775 /opt/calibre-web-automated/cps/editbooks.py /opt/calibre-web-automated/cps/admin.py
     chown -R abc:abc /opt/calibre-web-automated
+    $STD /opt/calibre-web-automated/.venv/bin/python -c "import json;p='/opt/calibre-web-automated/dirs.json';d=json.load(open(p));json.dump(d,open(p,'w'),indent=4)"
     msg_ok "Finalized Update"
 
     msg_info "Starting Calibre-Web Automated"

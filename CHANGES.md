@@ -33,6 +33,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Explicit `pyopenssl==24.2.1` pin after the requirements install (PyDrive2's
   cap plus an unconstrained resolver otherwise produce a pyOpenSSL/cryptography
   pair that crashes the web app at startup).
+- The release tarball's `dirs.json` uses a compact JSON format that upstream's
+  ingest service `grep` cannot parse; an empty watch folder then makes its
+  fallback poller scan the filesystem and "ingest" the application's own
+  files. The scripts rewrite `dirs.json` with standard spacing after every
+  deploy, and the ingest unit pins `WorkingDirectory=/cwa-book-ingest` as a
+  containment measure.
 - README, LICENSE (MIT for the scripts, GPL-3.0 notice for the application),
   CHANGES.md and CONTRIBUTORS.md.
 
