@@ -1,0 +1,40 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+- Documentation site precursors under `docs/` (Sphinx + Furo) and `.readthedocs.yaml`.
+
+## [0.1.0] - 2026-12-22
+
+### Added
+- `ct/calibre-web-automated.sh`: Proxmox VE / Incus LXC container script for
+  Calibre-Web Automated with a working `update_script()` based on
+  `check_for_gh_release`.
+- `install/calibre-web-automated-install.sh`: bare-metal installation inside the
+  container: Python 3.13 via `uv` (managed interpreter under `/opt/uv-python`
+  so the `abc` user can execute it), upstream Calibre (official txz installer),
+  kepubify, and eight systemd units ported from the upstream s6-overlay
+  service definitions (`cwa-init`, web, ingest, metadata-change-detector,
+  auto-zipper, auto-library, process-recovery, checksum-backfill). The
+  upstream web-watchdog exists only on the development branch, not in any
+  release, and is not installed.
+- `json/calibre-web-automated.json`: community-scripts metadata (resources,
+  port 8083, default credentials, notes).
+- Compatibility shims `/usr/bin/with-contenv`, `/usr/bin/printcontenv` and
+  `/usr/bin/s6-setuidgid` so the upstream service scripts run unmodified under
+  systemd, and an `abc` system user (uid/gid 1000) as the upstream scripts
+  hardcode it.
+- Explicit `pyopenssl==24.2.1` pin after the requirements install (PyDrive2's
+  cap plus an unconstrained resolver otherwise produce a pyOpenSSL/cryptography
+  pair that crashes the web app at startup).
+- README, LICENSE (MIT for the scripts, GPL-3.0 notice for the application),
+  CHANGES.md and CONTRIBUTORS.md.
+
+[Unreleased]: https://github.com/wittend/Calibre-Web-Automated/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/wittend/Calibre-Web-Automated/releases/tag/v0.1.0

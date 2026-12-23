@@ -1,0 +1,49 @@
+{
+  "name": "Calibre-Web Automated",
+  "slug": "calibre-web-automated",
+  "categories": [11],
+  "date_created": "2026-12-22",
+  "type": "ct",
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 8083,
+  "documentation": "https://github.com/crocodilestick/Calibre-Web-Automated/wiki",
+  "website": "https://github.com/crocodilestick/Calibre-Web-Automated",
+  "repository": "https://github.com/crocodilestick/Calibre-Web-Automated",
+  "architectures": ["amd64", "arm64"],
+  "platforms": ["pve"],
+  "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/calibre-web.webp",
+  "description": "Calibre-Web Automated is a fork of Calibre-Web that fully automates an eBook library: books dropped into an ingest folder are imported, converted to your target format and organised automatically. It adds Kobo and KOReader sync, metadata enrichment, bulk editing and daily backup compression on top of the Calibre-Web reader and OPDS interface.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/calibre-web-automated.sh",
+      "config_path": "/opt/calibre-web-automated/dirs.json",
+      "resources": {
+        "cpu": 2,
+        "ram": 4096,
+        "hdd": 16,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": "admin",
+    "password": "admin123"
+  },
+  "notes": [
+    {
+      "text": "Log in with admin/admin123 and change the password immediately (Admin > Users).",
+      "type": "warning"
+    },
+    {
+      "text": "Drop new books into /cwa-book-ingest; the Calibre library lives in /calibre-library.",
+      "type": "info"
+    },
+    {
+      "text": "The Hardcover metadata provider needs a free API key, set it in the CWA Settings page.",
+      "type": "info"
+    }
+  ]
+}
