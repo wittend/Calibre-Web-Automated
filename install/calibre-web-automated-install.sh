@@ -108,6 +108,7 @@ echo "$(cat ~/.calibre-web-automated)" >/app/CWA_RELEASE
 chmod +x /opt/calibre-web-automated/root/etc/s6-overlay/s6-rc.d/*/run
 chmod 775 /opt/calibre-web-automated/cps/editbooks.py /opt/calibre-web-automated/cps/admin.py
 chown -R abc:abc /config /calibre-library /cwa-book-ingest /opt/calibre-web-automated
+chown abc:abc /app
 $STD /opt/calibre-web-automated/.venv/bin/python -c "import json;p='/opt/calibre-web-automated/dirs.json';d=json.load(open(p));json.dump(d,open(p,'w'),indent=4)"
 msg_ok "Set Up Calibre-Web Automated"
 
