@@ -129,8 +129,8 @@ EOF
 cat <<EOF >/etc/systemd/system/calibre-web-automated.service
 [Unit]
 Description=Calibre-Web Automated Web Interface
-After=network-online.target cwa-init.service
-Requires=cwa-init.service
+After=network-online.target cwa-init.service cwa-auto-library.service
+Requires=cwa-init.service cwa-auto-library.service
 
 [Service]
 Type=simple
@@ -164,8 +164,8 @@ EOF
 cat <<EOF >/etc/systemd/system/metadata-change-detector.service
 [Unit]
 Description=Calibre-Web Automated Metadata Change Detector
-After=cwa-init.service
-Requires=cwa-init.service
+After=calibre-web-automated.service
+Requires=calibre-web-automated.service
 
 [Service]
 Type=simple
@@ -199,6 +199,7 @@ Requires=cwa-init.service
 
 [Service]
 Type=oneshot
+RemainAfterExit=yes
 ExecStart=/usr/bin/with-contenv bash /opt/calibre-web-automated/root/etc/s6-overlay/s6-rc.d/cwa-auto-library/run
 
 [Install]
