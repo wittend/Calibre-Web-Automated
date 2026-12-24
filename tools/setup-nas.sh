@@ -18,7 +18,8 @@ chown 1000:1000 /mnt/calibre-library /mnt/ebook-inbox
 pct exec "$ctid" -- mkdir -p /mnt/calibre-library /mnt/ebook-inbox
 pct set "$ctid" -mp0 /mnt/calibre-library,mp=/mnt/calibre-library
 pct set "$ctid" -mp1 /mnt/ebook-inbox,mp=/mnt/ebook-inbox
-pct restart "$ctid"
+pct stop "$ctid"
+pct start "$ctid"
 sleep 10
 
 pct exec "$ctid" -- runuser -u abc -- touch /mnt/calibre-library/.write-test
