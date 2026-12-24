@@ -139,6 +139,7 @@ User=abc
 Group=abc
 WorkingDirectory=/opt/calibre-web-automated
 Environment=CALIBRE_DBPATH=/config
+Environment=PATH=/opt/calibre-web-automated/.venv/bin:/usr/local/bin:/usr/bin:/bin
 ExecStart=/opt/calibre-web-automated/.venv/bin/python /opt/calibre-web-automated/cps.py
 Restart=always
 RestartSec=5
@@ -156,6 +157,7 @@ Requires=calibre-web-automated.service
 Type=simple
 ExecStart=/usr/bin/with-contenv bash /opt/calibre-web-automated/root/etc/s6-overlay/s6-rc.d/cwa-ingest-service/run
 WorkingDirectory=/cwa-book-ingest
+Environment=CWA_WATCH_MODE=poll
 Restart=always
 RestartSec=5
 

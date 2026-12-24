@@ -72,6 +72,12 @@ Container side
 Gotchas
 -------
 
+- **inotify does not cross NFS.** A watcher on the ingest folder never sees
+  files copied through SMB (the events happen on the NAS). The units therefore
+  run the ingest service with ``CWA_WATCH_MODE=poll`` (upstream's polling
+  watcher), and the web service gets the venv first on ``PATH`` so the
+  in-browser *Library Refresh* button runs the processor with its real
+  dependencies.
 - **SMB recycle-bin folders.** Shares created by some NAS appliances (UGOS and
   others) contain a hidden ``#recycle`` directory that the ingest processor
   cannot read and crashes on. Either disable the recycle bin for these two

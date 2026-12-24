@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Documentation site precursors under `docs/` (Sphinx + Furo) and `.readthedocs.yaml`.
 - `docs/nas-library.rst`: NFS-backed library recipe (book files and ingest
   folder on a NAS share, `metadata.db` local), verified on live hardware.
+- Ingest unit runs with `CWA_WATCH_MODE=poll` (inotify events do not cross
+  NFS, so a watcher on a NAS-backed ingest folder would sleep forever), and
+  the web unit puts the venv first on `PATH` so the in-browser library
+  refresh subprocess finds the application dependencies.
 - `tools/` helper scripts used during hardware testing (diagnostics and
   one-time repairs); not part of the community-scripts submission.
 
