@@ -116,6 +116,14 @@ crashes. Check the units with
   not touched by application updates; refresh them manually if a CWA release
   requires a newer Calibre.
 
+## NAS-backed library (optional)
+
+The book files and the ingest drop folder can live on an NFS share while
+`metadata.db` stays local — the recommended layout when the host has no spare
+space. See [docs/nas-library.rst](docs/nas-library.rst) for the full recipe
+(host mounts, container mount points, CWA settings, and the NAS gotchas found
+in testing).
+
 ## Repository layout
 
 ```

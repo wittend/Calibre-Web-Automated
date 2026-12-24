@@ -18,6 +18,7 @@ installs the complete CWA stack as native systemd services.
 
    installation
    usage
+   nas-library
    updating
    architecture
    contributing
