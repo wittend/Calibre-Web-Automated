@@ -102,9 +102,10 @@ curl -fsSL https://raw.githubusercontent.com/community-scripts/core/main/tools/r
 **Disk growth:** CWA archives a copy of every processed book under
 `/config/processed_books/`. On the default 16 GB disk that fills the
 container within a few hundred books — and a full quota makes the container
-refuse to start. Enable **Admin → CWA Settings → Automatically delete
-processed books**, or move the folder to network storage as described in
-[NAS-backed library](docs/nas-library.rst).
+refuse to start. The copies are written by the three auto-backup toggles
+under **Admin → CWA Settings** (import, conversion, Kindle EPUB fixer) —
+deactivate them to stop the archive growing, or move the folder to network
+storage as described in [NAS-backed library](docs/nas-library.rst).
 
 ## Services
 

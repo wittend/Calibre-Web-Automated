@@ -105,5 +105,7 @@ Gotchas
 - **A full rootfs quota stops the container silently.** ``pct start`` then
   fails in the LXC pre-start hook with ``Disk quota exceeded`` — usually
   ``/config/processed_books`` is what filled it. The third share above keeps
-  the archive off the container disk; **Admin → CWA Settings → Automatically
-  delete processed books** removes each copy once its import completes.
+  the archive off the container disk; the three auto-backup toggles under
+  **Admin → CWA Settings** (import, conversion, Kindle EPUB fixer) decide
+  whether copies are kept at all — there is no automatic deletion of
+  ``processed_books`` in CWA 4.0.8.

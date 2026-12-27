@@ -38,7 +38,7 @@
       "type": "warning"
     },
     {
-      "text": "CWA keeps a copy of every processed book in /config/processed_books; enable 'Automatically delete processed books' in CWA Settings or the container disk will fill up and the container will stop starting.",
+      "text": "CWA's auto-backup toggles in CWA Settings store copies of processed books in /config/processed_books; deactivate them or move the folder to network storage, or the container disk fills up and the container stops starting.",
       "type": "info"
     },
     {

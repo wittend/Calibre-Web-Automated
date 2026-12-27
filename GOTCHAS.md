@@ -13,9 +13,10 @@ Format: `YYYY-MM-DD — symptom → cause → fix/workaround — [fixed in scrip
   down because the 16G rootfs quota was 100% full (`pct start` died in the
   LXC pre-start hook with "Disk quota exceeded") — `/config/processed_books`
   had grown to 15G → static IP 10.0.0.102/23 (reserved on the router by
-  hand), `processed_books` moved to a third NAS share (mp2), auto-delete of
-  processed books enabled — **n** (runtime configuration; README, JSON notes
-  and nas-library.rst updated)
+  hand), `processed_books` moved to a third NAS share (mp2). CWA 4.0.8 has
+  no auto-delete for the archive — the three auto-backup toggles in CWA
+  Settings (import/conversion/epub-fixer) are what write it — **n** (runtime
+  configuration; README, JSON notes and nas-library.rst updated)
 
 - 2026-12-24 — Ingest queue stalls silently after a while; refresh button
   popup "unexpected error" → two bugs: inotify never fires for files copied
@@ -56,6 +57,6 @@ Format: `YYYY-MM-DD — symptom → cause → fix/workaround — [fixed in scrip
 - Behavior after an application `update` (CLEAN_INSTALL path with the NAS
   library mounted)
 - NAS reboot / NFS outage recovery (automount reconnection)
-- Whether CWA's auto-delete setting keeps /config/processed_books bounded
-  now that it lives on the NAS share (enabled 2026-12-27)
+- Whether the NAS share keeps up with the processed_books archive now that
+  the auto-backup toggles are still on (revisit if the share grows large)
 - Filename edge cases: very long names, unicode, `(1)` duplicates
