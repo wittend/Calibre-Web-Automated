@@ -38,7 +38,7 @@
       "type": "warning"
     },
     {
-      "text": "Drop new books into /cwa-book-ingest; the Calibre library lives in /calibre-library.",
+      "text": "CWA keeps a copy of every processed book in /config/processed_books; enable 'Automatically delete processed books' in CWA Settings or the container disk will fill up and the container will stop starting.",
       "type": "info"
     },
     {

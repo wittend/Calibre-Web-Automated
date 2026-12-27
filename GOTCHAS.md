@@ -8,6 +8,15 @@ Format: `YYYY-MM-DD — symptom → cause → fix/workaround — [fixed in scrip
 
 ## Log
 
+- 2026-12-27 — Client could not reach the site → two stacked causes: the CT
+  was the only one on DHCP and its lease had moved, and the container was
+  down because the 16G rootfs quota was 100% full (`pct start` died in the
+  LXC pre-start hook with "Disk quota exceeded") — `/config/processed_books`
+  had grown to 15G → static IP 10.0.0.102/23 (reserved on the router by
+  hand), `processed_books` moved to a third NAS share (mp2), auto-delete of
+  processed books enabled — **n** (runtime configuration; README, JSON notes
+  and nas-library.rst updated)
+
 - 2026-12-24 — Ingest queue stalls silently after a while; refresh button
   popup "unexpected error" → two bugs: inotify never fires for files copied
   over SMB to an NFS mount (watcher sleeps forever), and the web service's
@@ -47,4 +56,6 @@ Format: `YYYY-MM-DD — symptom → cause → fix/workaround — [fixed in scrip
 - Behavior after an application `update` (CLEAN_INSTALL path with the NAS
   library mounted)
 - NAS reboot / NFS outage recovery (automount reconnection)
+- Whether CWA's auto-delete setting keeps /config/processed_books bounded
+  now that it lives on the NAS share (enabled 2026-12-27)
 - Filename edge cases: very long names, unicode, `(1)` duplicates

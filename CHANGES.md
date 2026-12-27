@@ -17,6 +17,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   refresh subprocess finds the application dependencies.
 - `tools/` helper scripts used during hardware testing (diagnostics and
   one-time repairs); not part of the community-scripts submission.
+- Static-IP install guidance (`var_net`/`var_gateway` in the README) and
+  processed-books disk-growth guidance (README, JSON notes, NAS recipe): CWA
+  archives every processed book under `/config/processed_books/`, and a full
+  rootfs quota makes the container fail to start with only a
+  "Disk quota exceeded" line from the LXC pre-start hook.
 
 ## [0.1.0] - 2026-12-22
 

@@ -74,6 +74,16 @@ After promotion to ProxmoxVE the standard command will be:
 bash -c "$(curl -fsSSL https://community-scripts.github.io/ProxmoxVE/scripts?id=calibre-web-automated)"
 ```
 
+The container is created with DHCP by default. For a fixed address — what a
+shared service needs, since a moved DHCP lease takes the site away from its
+clients — export the network variables before the installer runs (the
+interactive installer asks the same question in advanced mode):
+
+```bash
+export var_net="192.168.1.50/24" var_gateway="192.168.1.1"
+curl -fsSL https://raw.githubusercontent.com/community-scripts/core/main/tools/run.sh | bash -s -- https://raw.githubusercontent.com/community-scripts/DevScripts/main ct/calibre-web-automated.sh
+```
+
 ## Resources and defaults
 
 | | |
@@ -88,6 +98,13 @@ bash -c "$(curl -fsSSL https://community-scripts.github.io/ProxmoxVE/scripts?id=
 | App config/data | `/config` (app.db, cwa.db, logs, processed books) |
 | App code | `/opt/calibre-web-automated` (symlinked to `/app/calibre-web-automated`) |
 | Config file | `/opt/calibre-web-automated/dirs.json` |
+
+**Disk growth:** CWA archives a copy of every processed book under
+`/config/processed_books/`. On the default 16 GB disk that fills the
+container within a few hundred books — and a full quota makes the container
+refuse to start. Enable **Admin → CWA Settings → Automatically delete
+processed books**, or move the folder to network storage as described in
+[NAS-backed library](docs/nas-library.rst).
 
 ## Services
 
